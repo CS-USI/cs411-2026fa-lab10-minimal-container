@@ -1,0 +1,4 @@
+.env
+*.exe
+api-service/main
+api-service/server

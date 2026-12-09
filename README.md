@@ -1,7 +1,7 @@
 # Lab 10: The Minimal Container
 
 ## Starter Repo
-https://github.com/cwillpinto/cs411-lab10-minimal-container
+https://github.com/CS-USI/cs411-2026fa-lab10-minimal-container
 
 Make your own copy before editing. Do not push your completed work to this
 instructor starter repository. Submit the items below through Blackboard.

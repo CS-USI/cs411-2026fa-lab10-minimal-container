@@ -3,7 +3,7 @@
 ## Starter Repo
 https://github.com/CS-USI/cs411-2026fa-lab10-minimal-container
 
-Make your own copy before editing. Do not push your completed work to this
+Make your own copy before you change anything. Don't push your completed work to this
 instructor starter repository. Submit the items below through Blackboard.
 
 Full assignment: `Lab_10_The_Minimal_Container.md`.

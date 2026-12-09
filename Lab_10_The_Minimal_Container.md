@@ -11,7 +11,7 @@ Imagine deploying the provided Go API to many machines. A single-stage image can
 ### Part A: The Systems Analyst (50 Points)
 **Instructions:** Answer the following questions in a separate document (PDF or Markdown).
 
-1. Explain, in terms of Linux namespaces and cgroups, why a container is not a lightweight virtual machine — what kernel resource is actually shared between the container and the host that is *not* shared in a VM?
+1. Explain, in terms of Linux namespaces and cgroups, why a container is not a lightweight virtual machine - what kernel resource is actually shared between the container and the host that is *not* shared in a VM?
 2. Given this single-stage Dockerfile:
    ```dockerfile
    FROM golang:1.22
@@ -32,7 +32,7 @@ Imagine deploying the provided Go API to many machines. A single-stage image can
 
 **Requirements:**
 1. **Builder stage:** `FROM golang:1.22-alpine AS builder`. Copy `go.mod` first (and `go.sum` if one exists), then run `go mod download` before copying the rest of the source, so dependency layers cache independently of source-code edits. The provided starter has no `go.sum` or external dependencies, so the download step may do no work here; the ordering still shows the cache boundary. Compile a statically linked binary with `CGO_ENABLED=0 go build -o main .`.
-2. **Final stage:** `FROM scratch` (or `alpine:3.19` if you need a shell for debugging — justify your choice in the theory doc, tying it to your answer for Part A, Question 4). Copy only the compiled `main` binary and any required `ca-certificates`. `EXPOSE 8080` and set `ENTRYPOINT ["/main"]`.
+2. **Final stage:** `FROM scratch` (or `alpine:3.19` if you need a shell for debugging - justify your choice in the theory doc, tying it to your answer for Part A, Question 4). Copy only the compiled `main` binary and any required `ca-certificates`. `EXPOSE 8080` and set `ENTRYPOINT ["/main"]`.
 3. The running container must serve `GET /healthz` on port 8080, returning JSON containing a `token` field.
 4. In your theory doc, record the output of `docker history api-service:latest` and report the size of each layer plus the final total image size, compared against a naive single-stage `FROM golang:1.22` build of the same app.
 5. **Verification:** Run `docker build -t api-service:latest .`, then `docker run -d -p 8080:8080 api-service:latest` and request `http://localhost:8080/healthz` (PowerShell: `curl.exe http://localhost:8080/healthz`). The JSON **Success Token** `"token":"CONTAINER_MINIMAL_OK"` shows the endpoint is reachable. It does **not** prove the image is minimal; use `docker history` and the measured image size for that evidence.

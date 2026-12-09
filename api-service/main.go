@@ -1,4 +1,4 @@
-// Lab 10: The Minimal Container -- given Go API (do not modify).
+// Lab 10: The Minimal Container - given Go API (don't change).
 //
 // Serves GET /healthz on :8080 with a JSON body containing the
 // Success Token, so `docker run` + `curl` is enough to verify your
